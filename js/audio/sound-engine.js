@@ -295,6 +295,22 @@ export class SoundEngine {
     }
   }
 
+  async getSavedCustomBlobRecord() {
+    try {
+      const db = await this._openAudioDb();
+      const record = await new Promise((resolve, reject) => {
+        const tx = db.transaction('audio', 'readonly');
+        const req = tx.objectStore('audio').get('custom_backsound');
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+      db.close();
+      return record;
+    } catch {
+      return null;
+    }
+  }
+
   async restoreSavedAudio(savedMode = 'synth', savedVolume = 0.65, serverAudioUrl = '', serverAudioTitle = '') {
     this.setVolume(savedVolume);
 

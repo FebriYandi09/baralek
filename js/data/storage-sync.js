@@ -97,11 +97,23 @@ export async function loadInitialData() {
   const localWishes = readLocalJson(STORAGE_WISHES_KEY);
   const localGuests = readLocalJson(STORAGE_GUESTS_KEY);
 
-  const config = localCfg
-    ? mergeConfig(localCfg)
-    : staticCfg
-    ? mergeConfig(staticCfg)
-    : structuredClone(DEFAULT_CONFIG);
+  let config;
+  if (staticCfg && localCfg) {
+    const staticTs = Number(staticCfg.updatedAt || 0);
+    const localTs = Number(localCfg.updatedAt || 0);
+    if (staticTs >= localTs && staticTs > 0) {
+      config = mergeConfig(staticCfg);
+      writeLocalJson(STORAGE_CONFIG_KEY, config);
+    } else {
+      config = mergeConfig(localCfg);
+    }
+  } else if (localCfg) {
+    config = mergeConfig(localCfg);
+  } else if (staticCfg) {
+    config = mergeConfig(staticCfg);
+  } else {
+    config = structuredClone(DEFAULT_CONFIG);
+  }
 
   const wishes = Array.isArray(localWishes) && localWishes.length
     ? localWishes
@@ -115,13 +127,14 @@ export async function loadInitialData() {
 }
 
 export async function persistConfig(config, serverMode) {
-  const okLocal = writeLocalJson(STORAGE_CONFIG_KEY, config);
+  const payload = { ...config, updatedAt: config.updatedAt || Date.now() };
+  const okLocal = writeLocalJson(STORAGE_CONFIG_KEY, payload);
   if (serverMode) {
     try {
       const res = await fetch('./api.php?action=save_config', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(config)
+        body: JSON.stringify(payload)
       });
       const json = await res.json();
       return Boolean(json?.ok);

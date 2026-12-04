@@ -14,6 +14,12 @@ import {
   clearAudioOnServer,
   resetServerAll
 } from './data/storage-sync.js';
+import {
+  loadGitHubSettings,
+  saveGitHubSettings,
+  clearGitHubToken,
+  publishToGitHub
+} from './data/github-sync.js';
 import { THEME_REGISTRY, applyTheme } from './themes/registry.js';
 import { SoundEngine } from './audio/sound-engine.js';
 
@@ -46,6 +52,7 @@ class WeddingAdminApp {
     applyTheme(this.config.themeId);
     this.renderThemeOptions();
     this.populateForm();
+    this.populateGitHubForm();
     this.renderGuestDirectory();
     this.bindEvents();
 
@@ -65,6 +72,7 @@ class WeddingAdminApp {
   }
 
   async saveConfig() {
+    this.config.updatedAt = Date.now();
     const ok = await persistConfig(this.config, this.serverMode);
     if (!ok) {
       this.showToast('Penyimpanan penuh (coba kurangi ukuran/jumlah foto).');
@@ -363,6 +371,35 @@ class WeddingAdminApp {
       }
     });
 
+    // GitHub API Publish Events
+    const syncGhInputs = () => {
+      saveGitHubSettings({
+        ownerRepo: document.getElementById('gh-owner-repo')?.value,
+        branch: document.getElementById('gh-branch')?.value,
+        token: document.getElementById('gh-token')?.value
+      });
+    };
+    document.getElementById('gh-owner-repo')?.addEventListener('input', syncGhInputs);
+    document.getElementById('gh-branch')?.addEventListener('input', syncGhInputs);
+    document.getElementById('gh-token')?.addEventListener('input', syncGhInputs);
+
+    document.getElementById('gh-toggle-token-btn')?.addEventListener('click', (e) => {
+      const tokenInput = document.getElementById('gh-token');
+      if (!tokenInput) return;
+      const isPass = tokenInput.type === 'password';
+      tokenInput.type = isPass ? 'text' : 'password';
+      e.currentTarget.textContent = isPass ? 'Sembunyikan' : 'Lihat';
+    });
+
+    document.getElementById('gh-clear-token-btn')?.addEventListener('click', () => {
+      clearGitHubToken();
+      const tokenInput = document.getElementById('gh-token');
+      if (tokenInput) tokenInput.value = '';
+      this.showToast('Token GitHub dihapus dari browser.');
+    });
+
+    document.getElementById('publish-github-btn')?.addEventListener('click', () => this.handleGitHubPublish());
+
     // Export & Import JSON / JS
     document.getElementById('export-json-btn')?.addEventListener('click', () => this.exportConfigJson());
     document.getElementById('export-js-btn')?.addEventListener('click', () => this.exportDefaultConfigJs());
@@ -371,13 +408,23 @@ class WeddingAdminApp {
     // Auto-save whenever any form text/select/checkbox input changes
     const formEl = document.getElementById('editor-form');
     formEl?.addEventListener('input', (e) => {
-      if (e.target.closest('[data-editor-pane="share"]') || e.target.type === 'file' || e.target.id === 'audio-volume') {
+      if (
+        e.target.closest('[data-editor-pane="share"]') ||
+        e.target.closest('[data-editor-pane="github"]') ||
+        e.target.type === 'file' ||
+        e.target.id === 'audio-volume'
+      ) {
         return;
       }
       this.scheduleAutoSave();
     });
     formEl?.addEventListener('change', (e) => {
-      if (e.target.closest('[data-editor-pane="share"]') || e.target.type === 'file' || e.target.name === 'audioSource') {
+      if (
+        e.target.closest('[data-editor-pane="share"]') ||
+        e.target.closest('[data-editor-pane="github"]') ||
+        e.target.type === 'file' ||
+        e.target.name === 'audioSource'
+      ) {
         return;
       }
       this.scheduleAutoSave();
@@ -756,6 +803,72 @@ class WeddingAdminApp {
       isPlaying: this.sound.isPlaying,
       trackLabel: this.sound.getTrackLabel()
     });
+  }
+
+  populateGitHubForm() {
+    const gh = loadGitHubSettings();
+    const repoEl = document.getElementById('gh-owner-repo');
+    const branchEl = document.getElementById('gh-branch');
+    const tokenEl = document.getElementById('gh-token');
+    if (repoEl) repoEl.value = gh.ownerRepo;
+    if (branchEl) branchEl.value = gh.branch;
+    if (tokenEl) tokenEl.value = gh.token;
+  }
+
+  async handleGitHubPublish() {
+    const btn = document.getElementById('publish-github-btn');
+    const statusEl = document.getElementById('gh-publish-status');
+    const ownerRepo = document.getElementById('gh-owner-repo')?.value.trim();
+    const branch = document.getElementById('gh-branch')?.value.trim() || 'main';
+    const token = document.getElementById('gh-token')?.value.trim();
+    const includeAudio = Boolean(document.getElementById('gh-include-audio')?.checked);
+
+    saveGitHubSettings({ ownerRepo, branch, token });
+
+    // Sync any unsaved form edits before publishing
+    await this.applyEditorFormSubmit(false);
+
+    if (btn) btn.disabled = true;
+    if (statusEl) {
+      statusEl.hidden = false;
+      statusEl.classList.add('is-empty');
+      statusEl.textContent = 'Mengirim data/config.json ke GitHub...';
+    }
+
+    try {
+      const audioRecord =
+        includeAudio && this.config.audioMode === 'custom'
+          ? await this.sound.getSavedCustomBlobRecord()
+          : null;
+
+      const res = await publishToGitHub({
+        ownerRepo,
+        branch,
+        token,
+        config: this.config,
+        audioRecord,
+        includeAudio
+      });
+
+      this.config = res.updatedConfig;
+      await persistConfig(this.config, this.serverMode);
+
+      if (statusEl) {
+        statusEl.classList.remove('is-empty');
+        statusEl.innerHTML = res.commitUrl
+          ? `Berhasil disimpan ke <code>data/config.json</code>! <a href="${this.escapeHtml(res.commitUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;margin-left:6px;">Lihat Commit</a>`
+          : 'Berhasil disimpan ke data/config.json! GitHub Pages akan aktif dalam ±15–30 detik.';
+      }
+      this.showToast('Data undangan berhasil dipublish ke GitHub!');
+    } catch (err) {
+      if (statusEl) {
+        statusEl.classList.add('is-empty');
+        statusEl.textContent = err?.message || 'Gagal publish ke GitHub.';
+      }
+      this.showToast(err?.message || 'Gagal publish ke GitHub.');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   }
 
   syncAudioPreviewUI(state) {

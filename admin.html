@@ -43,6 +43,7 @@
       <button type="button" class="editor-tab" data-editor-tab="story-gallery" role="tab" aria-selected="false">Cerita &amp; Galeri</button>
       <button type="button" class="editor-tab" data-editor-tab="gift-music" role="tab" aria-selected="false">Kado &amp; Musik</button>
       <button type="button" class="editor-tab" data-editor-tab="share" role="tab" aria-selected="false">Kirim WhatsApp</button>
+      <button type="button" class="editor-tab" data-editor-tab="github" role="tab" aria-selected="false">Publish GitHub</button>
     </nav>
 
     <main class="admin-main">
@@ -342,6 +343,45 @@
               <span class="admin-hint" id="guest-count-label">0 tamu</span>
             </div>
             <div id="guest-directory-list" class="guest-directory-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: PUBLISH LANGSUNG KE GITHUB PAGES (data/config.json) -->
+        <section class="editor-pane" data-editor-pane="github">
+          <div class="admin-card">
+            <h3>Simpan Langsung ke GitHub (<code>data/config.json</code>)</h3>
+            <p class="admin-hint">
+              Gunakan fitur ini agar perubahan dari <code>admin.html</code> di GitHub Pages (<code>baralek.io</code>) langsung ter-commit ke file <code>data/config.json</code> dan terbaca permanen oleh semua tamu.
+            </p>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gh-owner-repo">Repository (owner/repo)</label>
+                <input type="text" id="gh-owner-repo" placeholder="FebriYandi09/baralek" />
+              </div>
+              <div class="form-group">
+                <label for="gh-branch">Branch</label>
+                <input type="text" id="gh-branch" placeholder="main" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="gh-token">GitHub Personal Access Token (PAT)</label>
+              <div class="share-link-box">
+                <input type="password" id="gh-token" placeholder="github_pat_... atau ghp_..." autocomplete="off" />
+                <button type="button" id="gh-toggle-token-btn" class="btn-outline btn-sm">Lihat</button>
+              </div>
+              <small class="admin-hint">Buat Fine-grained Token di GitHub Settings &rarr; Developer settings dengan izin <strong>Contents: Read and write</strong> untuk repo ini. Token hanya disimpan di browser Anda, tidak ikut ter-commit.</small>
+            </div>
+            <label class="radio-card">
+              <input type="checkbox" id="gh-include-audio" checked />
+              <span>Ikut unggah audio custom (jika memakai lagu MP3/WAV sendiri)</span>
+            </label>
+            <div class="form-row">
+              <button type="button" id="gh-clear-token-btn" class="btn-outline btn-sm">Hapus Token Tersimpan</button>
+              <button type="button" id="publish-github-btn" class="btn-primary">
+                <span>Simpan &amp; Publish ke GitHub</span>
+              </button>
+            </div>
+            <div id="gh-publish-status" class="wa-preview-pill is-empty" hidden></div>
           </div>
 
           <div class="admin-card">
