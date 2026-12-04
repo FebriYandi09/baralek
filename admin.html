@@ -349,6 +349,7 @@
             <p class="admin-hint">Simpan semua isian undangan Anda ke file JSON agar bisa dipindahkan atau dipakai ulang kapan saja.</p>
             <div class="form-row">
               <button type="button" id="export-json-btn" class="btn-outline btn-sm">Unduh Data (.json)</button>
+              <button type="button" id="export-js-btn" class="btn-outline btn-sm">Unduh default-config.js</button>
               <label class="btn-outline btn-sm upload-inline-btn" style="justify-content:center;">
                 <span>Impor Data (.json)</span>
                 <input type="file" id="import-json-file" accept=".json,application/json" />
@@ -359,7 +360,10 @@
 
         <!-- Bottom Save Bar -->
         <div class="admin-save-dock">
-          <button type="button" id="reset-config-btn" class="btn-outline btn-sm">Reset Default</button>
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" id="reset-config-btn" class="btn-outline btn-sm">Reset Default</button>
+            <span class="admin-hint" id="storage-mode-badge">Memeriksa penyimpanan...</span>
+          </div>
           <button type="submit" class="btn-primary">Simpan Data Undangan</button>
         </div>
       </form>

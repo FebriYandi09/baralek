@@ -295,8 +295,23 @@ export class SoundEngine {
     }
   }
 
-  async restoreSavedAudio(savedMode = 'synth', savedVolume = 0.65) {
+  async restoreSavedAudio(savedMode = 'synth', savedVolume = 0.65, serverAudioUrl = '', serverAudioTitle = '') {
     this.setVolume(savedVolume);
+
+    // 1. Prefer server/static file URL when available (survives hard reload, clear cache, and other devices)
+    if (serverAudioUrl) {
+      if (this.customObjectUrl) {
+        URL.revokeObjectURL(this.customObjectUrl);
+        this.customObjectUrl = null;
+      }
+      this.customAudio.src = serverAudioUrl;
+      this.customTrackTitle = serverAudioTitle || 'Audio Custom';
+      this.mode = savedMode === 'custom' ? 'custom' : 'synth';
+      this._notify();
+      return { mode: this.mode, customTrackTitle: this.customTrackTitle };
+    }
+
+    // 2. Fallback to IndexedDB (for pure offline/static mode)
     try {
       const db = await this._openAudioDb();
       const record = await new Promise((resolve, reject) => {

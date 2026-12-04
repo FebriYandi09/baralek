@@ -4,14 +4,16 @@ import {
   STORAGE_CONFIG_KEY,
   STORAGE_WISHES_KEY
 } from './data/default-config.js';
+import { loadInitialData, persistConfig, persistWishes } from './data/storage-sync.js';
 import { THEME_REGISTRY, applyTheme } from './themes/registry.js';
 import { hydrateOrnaments } from './themes/ornaments.js';
 import { SoundEngine } from './audio/sound-engine.js';
 
 class WeddingInvitationApp {
   constructor() {
-    this.config = this.loadConfig();
-    this.wishes = this.loadWishes();
+    this.serverMode = false;
+    this.config = structuredClone(DEFAULT_CONFIG);
+    this.wishes = [...DEFAULT_WISHES];
     this.wishFilter = 'all';
     this.lightboxIndex = 0;
     this.countdownTimer = null;
@@ -23,6 +25,11 @@ class WeddingInvitationApp {
   }
 
   async init() {
+    const initial = await loadInitialData();
+    this.serverMode = initial.serverMode;
+    this.config = initial.config;
+    this.wishes = initial.wishes;
+
     this.applyQueryParams();
     hydrateOrnaments();
     applyTheme(this.config.themeId);
@@ -34,7 +41,12 @@ class WeddingInvitationApp {
     this.startCountdown();
 
     this.sound.onStateChange = (state) => this.syncMusicUI(state);
-    await this.sound.restoreSavedAudio(this.config.audioMode, this.config.audioVolume);
+    await this.sound.restoreSavedAudio(
+      this.config.audioMode,
+      this.config.audioVolume,
+      this.config.customAudioUrl,
+      this.config.customAudioTitle
+    );
   }
 
   loadConfig() {
@@ -57,32 +69,11 @@ class WeddingInvitationApp {
   }
 
   saveConfig() {
-    try {
-      localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(this.config));
-    } catch {
-      // Ignore storage errors
-    }
-  }
-
-  loadWishes() {
-    try {
-      const saved = localStorage.getItem(STORAGE_WISHES_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch {
-      // Ignore storage errors
-    }
-    return [...DEFAULT_WISHES];
+    persistConfig(this.config, this.serverMode);
   }
 
   saveWishes() {
-    try {
-      localStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(this.wishes));
-    } catch {
-      // Ignore storage errors
-    }
+    persistWishes(this.wishes, this.serverMode);
   }
 
   applyQueryParams() {

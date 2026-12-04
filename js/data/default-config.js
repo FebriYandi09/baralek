@@ -33,6 +33,8 @@ export const DEFAULT_CONFIG = {
   "themeId": "minang-marawa",
   "audioMode": "custom",
   "audioVolume": 0.65,
+  "customAudioUrl": "",
+  "customAudioTitle": "",
   "culturalLabel": "Baralek Gadang • The Wedding of",
   "pepatahTag": "“Adat Basandi Syarak, Syarak Basandi Kitabullah”",
   "groomNick": "Yandi",

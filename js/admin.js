@@ -1,28 +1,48 @@
 import {
   DEFAULT_CONFIG,
+  DEFAULT_WISHES,
   STORAGE_CONFIG_KEY,
   STORAGE_GUESTS_KEY,
   normalizeWhatsAppNumber,
   buildInvitationShareUrl
 } from './data/default-config.js';
+import {
+  loadInitialData,
+  persistConfig,
+  persistGuests,
+  uploadAudioToServer,
+  clearAudioOnServer,
+  resetServerAll
+} from './data/storage-sync.js';
 import { THEME_REGISTRY, applyTheme } from './themes/registry.js';
 import { SoundEngine } from './audio/sound-engine.js';
 
 class WeddingAdminApp {
   constructor() {
-    this.config = this.loadConfig();
-    this.guests = this.loadGuests();
+    this.serverMode = false;
+    this.config = structuredClone(DEFAULT_CONFIG);
+    this.guests = [];
     this.sound = new SoundEngine();
 
     this.draftStory = [];
     this.draftGallery = [];
     this.draftBanks = [];
     this.draftPhotos = {};
+    this.autoSaveTimer = null;
 
     this.init();
   }
 
   async init() {
+    const initial = await loadInitialData();
+    this.serverMode = initial.serverMode;
+    this.config = initial.config;
+    this.guests = initial.guests;
+
+    this.updateStorageBadge(
+      this.serverMode ? 'Server Aktif (Tersimpan Permanen)' : 'Penyimpanan Browser (Auto-Save)'
+    );
+
     applyTheme(this.config.themeId);
     this.renderThemeOptions();
     this.populateForm();
@@ -30,58 +50,34 @@ class WeddingAdminApp {
     this.bindEvents();
 
     this.sound.onStateChange = (state) => this.syncAudioPreviewUI(state);
-    await this.sound.restoreSavedAudio(this.config.audioMode, this.config.audioVolume);
+    await this.sound.restoreSavedAudio(
+      this.config.audioMode,
+      this.config.audioVolume,
+      this.config.customAudioUrl,
+      this.config.customAudioTitle
+    );
     this.syncAudioEditorUI();
   }
 
-  loadConfig() {
-    try {
-      const saved = localStorage.getItem(STORAGE_CONFIG_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        return {
-          ...DEFAULT_CONFIG,
-          ...parsed,
-          loveStory: Array.isArray(parsed.loveStory) ? parsed.loveStory : [...DEFAULT_CONFIG.loveStory],
-          gallery: Array.isArray(parsed.gallery) ? parsed.gallery : [...DEFAULT_CONFIG.gallery],
-          banks: Array.isArray(parsed.banks) ? parsed.banks : [...DEFAULT_CONFIG.banks]
-        };
-      }
-    } catch {
-      // Ignore storage errors
-    }
-    return structuredClone(DEFAULT_CONFIG);
+  updateStorageBadge(text) {
+    const badge = document.getElementById('storage-mode-badge');
+    if (badge) badge.textContent = text;
   }
 
-  saveConfig() {
-    try {
-      localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(this.config));
-      return true;
-    } catch {
+  async saveConfig() {
+    const ok = await persistConfig(this.config, this.serverMode);
+    if (!ok) {
       this.showToast('Penyimpanan penuh (coba kurangi ukuran/jumlah foto).');
       return false;
     }
+    this.updateStorageBadge(
+      this.serverMode ? 'Tersimpan ke server' : 'Tersimpan otomatis di browser'
+    );
+    return true;
   }
 
-  loadGuests() {
-    try {
-      const saved = localStorage.getItem(STORAGE_GUESTS_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // Ignore storage errors
-    }
-    return [];
-  }
-
-  saveGuests() {
-    try {
-      localStorage.setItem(STORAGE_GUESTS_KEY, JSON.stringify(this.guests));
-    } catch {
-      // Ignore storage errors
-    }
+  async saveGuests() {
+    await persistGuests(this.guests, this.serverMode);
   }
 
   formatIndonesianDate(isoStr) {
@@ -278,12 +274,26 @@ class WeddingAdminApp {
     document.getElementById('custom-audio-file')?.addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const persisted = await this.sound.loadCustomFile(file);
+      const persistedLocal = await this.sound.loadCustomFile(file);
+      let persistedServer = false;
+      if (this.serverMode) {
+        const uploaded = await uploadAudioToServer(file);
+        if (uploaded) {
+          this.config.customAudioUrl = uploaded.url;
+          this.config.customAudioTitle = uploaded.title;
+          persistedServer = true;
+        }
+      } else {
+        this.config.customAudioUrl = '';
+        this.config.customAudioTitle = this.sound.customTrackTitle;
+      }
       this.config.audioMode = 'custom';
-      this.saveConfig();
+      await this.saveConfig();
       this.syncAudioEditorUI();
       this.showToast(
-        persisted
+        persistedServer
+          ? `Backsound "${file.name}" tersimpan permanen di server.`
+          : persistedLocal
           ? `Backsound "${file.name}" disimpan permanen di browser.`
           : `Backsound diganti ke "${file.name}".`
       );
@@ -291,8 +301,11 @@ class WeddingAdminApp {
 
     document.getElementById('clear-custom-audio-btn')?.addEventListener('click', async () => {
       await this.sound.clearCustomAudio();
+      if (this.serverMode) await clearAudioOnServer();
       this.config.audioMode = 'synth';
-      this.saveConfig();
+      this.config.customAudioUrl = '';
+      this.config.customAudioTitle = '';
+      await this.saveConfig();
       this.syncAudioEditorUI();
       this.showToast('Audio custom dihapus, kembali ke instrumen Minang.');
     });
@@ -350,18 +363,34 @@ class WeddingAdminApp {
       }
     });
 
-    // Export & Import JSON
+    // Export & Import JSON / JS
     document.getElementById('export-json-btn')?.addEventListener('click', () => this.exportConfigJson());
+    document.getElementById('export-js-btn')?.addEventListener('click', () => this.exportDefaultConfigJs());
     document.getElementById('import-json-file')?.addEventListener('change', (e) => this.importConfigJson(e));
 
-    // Save Form
-    document.getElementById('editor-form')?.addEventListener('submit', (e) => {
+    // Auto-save whenever any form text/select/checkbox input changes
+    const formEl = document.getElementById('editor-form');
+    formEl?.addEventListener('input', (e) => {
+      if (e.target.closest('[data-editor-pane="share"]') || e.target.type === 'file' || e.target.id === 'audio-volume') {
+        return;
+      }
+      this.scheduleAutoSave();
+    });
+    formEl?.addEventListener('change', (e) => {
+      if (e.target.closest('[data-editor-pane="share"]') || e.target.type === 'file' || e.target.name === 'audioSource') {
+        return;
+      }
+      this.scheduleAutoSave();
+    });
+
+    // Save Form (manual submit with toast)
+    formEl?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      this.applyEditorFormSubmit();
+      await this.applyEditorFormSubmit(true);
     });
 
     document.getElementById('reset-config-btn')?.addEventListener('click', async () => {
-      localStorage.removeItem(STORAGE_CONFIG_KEY);
+      await resetServerAll();
       await this.sound.clearCustomAudio();
       this.config = structuredClone(DEFAULT_CONFIG);
       this.sound.setVolume(this.config.audioVolume);
@@ -621,7 +650,15 @@ class WeddingAdminApp {
     }));
   }
 
-  applyEditorFormSubmit() {
+  scheduleAutoSave() {
+    this.updateStorageBadge('Menyimpan...');
+    clearTimeout(this.autoSaveTimer);
+    this.autoSaveTimer = window.setTimeout(() => {
+      this.applyEditorFormSubmit(false);
+    }, 350);
+  }
+
+  async applyEditorFormSubmit(showToastMsg = true) {
     const get = (id, fallback) => document.getElementById(id)?.value.trim() || fallback;
 
     this.syncDraftStoryFromDom();
@@ -671,10 +708,16 @@ class WeddingAdminApp {
       ...this.draftPhotos
     };
 
-    if (this.saveConfig()) {
+    if (await this.saveConfig()) {
       this.draftPhotos = {};
       this.updateSharePreview();
-      this.showToast('Semua data undangan berhasil disimpan! Silakan buka halaman undangan.');
+      if (showToastMsg) {
+        this.showToast(
+          this.serverMode
+            ? 'Semua data undangan tersimpan permanen di server!'
+            : 'Semua data undangan berhasil disimpan!'
+        );
+      }
     }
   }
 
@@ -740,6 +783,40 @@ class WeddingAdminApp {
       };
       reader.readAsDataURL(file);
     });
+  }
+
+  exportDefaultConfigJs() {
+    const helpers =
+      `export const STORAGE_CONFIG_KEY = '${STORAGE_CONFIG_KEY}';\n` +
+      `export const STORAGE_WISHES_KEY = 'minang_wedding_wishes_v1';\n` +
+      `export const STORAGE_GUESTS_KEY = '${STORAGE_GUESTS_KEY}';\n\n` +
+      `export function normalizeWhatsAppNumber(raw) {\n` +
+      `  let digits = String(raw || '').replace(/\\D/g, '');\n` +
+      `  if (!digits) return '';\n` +
+      `  if (digits.startsWith('0')) digits = '62' + digits.slice(1);\n` +
+      `  else if (digits.startsWith('8')) digits = '62' + digits;\n` +
+      `  return digits;\n` +
+      `}\n\n` +
+      `export function buildInvitationShareUrl(baseHref, guestName, themeId) {\n` +
+      `  const url = new URL('./index.html', baseHref);\n` +
+      `  url.search = '';\n` +
+      `  if (guestName && guestName.trim()) url.searchParams.set('to', guestName.trim());\n` +
+      `  if (themeId) url.searchParams.set('theme', themeId);\n` +
+      `  return url.toString();\n` +
+      `}\n\n`;
+    const content =
+      `${helpers}export const DEFAULT_CONFIG = ${JSON.stringify(this.config, null, 2)};\n\n` +
+      `export const DEFAULT_WISHES = ${JSON.stringify(DEFAULT_WISHES, null, 2)};\n`;
+    const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'default-config.js';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    this.showToast('File default-config.js diunduh! Ganti file di js/data/ jika deploy statis.');
   }
 
   exportConfigJson() {
