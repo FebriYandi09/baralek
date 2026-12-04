@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Ilustrasi Marapulai (Mempelai Pria Minang)">
+  <defs>
+    <radialGradient id="bgGroom" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#5B121F"/>
+      <stop offset="65%" stop-color="#2D070E"/>
+      <stop offset="100%" stop-color="#140306"/>
+    </radialGradient>
+    <linearGradient id="gGold2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF2C2"/>
+      <stop offset="50%" stop-color="#DFB750"/>
+      <stop offset="100%" stop-color="#966E17"/>
+    </linearGradient>
+    <pattern id="songketG" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M10 1 L19 10 L10 19 L1 10 Z" fill="none" stroke="#F4D378" stroke-opacity="0.28" stroke-width="0.9"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="480" fill="url(#bgGroom)"/>
+  <circle cx="240" cy="220" r="185" fill="none" stroke="url(#gGold2)" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="240" cy="220" r="172" fill="none" stroke="url(#gGold2)" stroke-opacity="0.2" stroke-dasharray="5 5"/>
+
+  <g transform="translate(240, 275)">
+    <!-- Baju Rajo / Velvet Coat -->
+    <path d="M-130 205 L-100 56 Q-78 16 0 12 Q78 16 100 56 L130 205 Z" fill="#1C1619" stroke="url(#gGold2)" stroke-width="2.4"/>
+    <path d="M-100 56 L100 56 L118 205 L-118 205 Z" fill="url(#songketG)"/>
+    <!-- Gold Embroidered Collar & Sash -->
+    <path d="M-36 14 L0 72 L36 14" fill="none" stroke="url(#gGold2)" stroke-width="6"/>
+    <path d="M-66 24 L68 175 L40 194 L-86 44 Z" fill="url(#gGold2)" opacity="0.92"/>
+    <!-- Neck & Head -->
+    <rect x="-20" y="-32" width="40" height="52" rx="14" fill="#D8A682"/>
+    <ellipse cx="0" cy="-68" rx="46" ry="56" fill="#E4B694"/>
+    <!-- Eyes & Smile -->
+    <path d="M-21 -74 Q-14 -80 -7 -74 M7 -74 Q14 -80 21 -74" stroke="#3F2417" stroke-width="2.7" fill="none" stroke-linecap="round"/>
+    <path d="M-13 -39 Q0 -30 13 -39" stroke="#8C493C" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <!-- Deta / Saluak (Minang Groom Headpiece) -->
+    <g stroke="#755210" stroke-width="1.5">
+      <path d="M-60 -84 Q-68 -144 -10 -154 Q48 -164 60 -86 Q32 -106 0 -104 Q-32 -106 -60 -84 Z" fill="url(#gGold2)"/>
+      <path d="M-54 -96 Q0 -132 54 -96" fill="none" stroke="#FFF4CE" stroke-width="2"/>
+      <path d="M-16 -148 L28 -174 L42 -128 Z" fill="url(#gGold2)"/>
+      <path d="M-46 -94 L-62 -118 L-30 -122 Z" fill="url(#gGold2)"/>
+    </g>
+  </g>
+</svg>

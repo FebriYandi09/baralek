@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="Ilustrasi Pernikahan Adat Minangkabau">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22070C"/>
+      <stop offset="45%" stop-color="#4A0E19"/>
+      <stop offset="82%" stop-color="#7D2620"/>
+      <stop offset="100%" stop-color="#C68A32"/>
+    </linearGradient>
+    <radialGradient id="haloGlow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#FFE49C" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#22070C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF0B8"/>
+      <stop offset="45%" stop-color="#E2BC57"/>
+      <stop offset="100%" stop-color="#9A721A"/>
+    </linearGradient>
+    <linearGradient id="maroonSilk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8C1828"/>
+      <stop offset="100%" stop-color="#450811"/>
+    </linearGradient>
+    <linearGradient id="blackVelvet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B2326"/>
+      <stop offset="100%" stop-color="#110D0F"/>
+    </linearGradient>
+    <pattern id="songketGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M12 2 L22 12 L12 22 L2 12 Z" fill="none" stroke="#F4D378" stroke-opacity="0.28" stroke-width="0.9"/>
+      <circle cx="12" cy="12" r="1.5" fill="#F4D378" fill-opacity="0.3"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="800" fill="url(#skyGrad)"/>
+  <rect width="600" height="800" fill="url(#haloGlow)"/>
+
+  <!-- Subtle Stars / Bokeh -->
+  <g fill="#FFE7A8" opacity="0.55">
+    <circle cx="95" cy="120" r="1.8"/><circle cx="510" cy="150" r="2.2"/>
+    <circle cx="160" cy="210" r="1.4"/><circle cx="440" cy="95" r="1.6"/>
+    <circle cx="300" cy="70" r="2.1"/><circle cx="80" cy="290" r="1.2"/>
+    <circle cx="525" cy="270" r="1.5"/>
+  </g>
+
+  <!-- Silhouette Mountains (Bukit Barisan) -->
+  <path d="M0 540 Q130 455 260 515 Q410 430 600 520 L600 800 L0 800 Z" fill="#2A090F" opacity="0.72"/>
+
+  <!-- Rumah Gadang Architectural Backdrop -->
+  <g transform="translate(300, 390)" opacity="0.92">
+    <!-- Bagonjong Roofs -->
+    <path d="M-230 -40 Q-175 -55 -165 -145 Q-145 -65 -80 -55 Q-20 -70 0 -175 Q20 -70 80 -55 Q145 -65 165 -145 Q175 -55 230 -40 L205 15 L-205 15 Z" fill="#1C060A" stroke="url(#goldGrad)" stroke-width="2.2"/>
+    <path d="M-195 -12 Q-140 -22 -120 -82 Q-85 -22 -30 -18 Q0 -35 0 -110 Q0 -35 30 -18 Q85 -22 120 -82 Q140 -22 195 -12" fill="none" stroke="#E2BC57" stroke-opacity="0.55" stroke-width="1.3"/>
+    <!-- Rumah Gadang Body -->
+    <rect x="-185" y="15" width="370" height="175" fill="#25090F" stroke="url(#goldGrad)" stroke-width="1.8"/>
+    <rect x="-185" y="15" width="370" height="175" fill="url(#songketGrid)" opacity="0.5"/>
+    <!-- Pillars -->
+    <g fill="#46111B" stroke="#C89B3C" stroke-width="1">
+      <rect x="-160" y="15" width="16" height="175"/><rect x="-75" y="15" width="14" height="175"/>
+      <rect x="61" y="15" width="14" height="175"/><rect x="144" y="15" width="16" height="175"/>
+    </g>
+    <!-- Glowing Arched Pelaminan Doorway -->
+    <path d="M-55 190 L-55 68 Q0 28 55 68 L55 190 Z" fill="#3B0C15" stroke="url(#goldGrad)" stroke-width="2"/>
+  </g>
+
+  <!-- Pelaminan Draped Curtains (Tabir Minang) -->
+  <path d="M0 0 L600 0 L600 90 Q450 135 300 95 Q150 135 0 90 Z" fill="#3E0912" stroke="url(#goldGrad)" stroke-width="2"/>
+  <path d="M0 90 Q75 118 150 94 Q225 118 300 95 Q375 118 450 94 Q525 118 600 90" fill="none" stroke="#F4D378" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- Marapulai (Groom) Silhouette + Golden Deta -->
+  <g transform="translate(228, 495)">
+    <!-- Body / Baju Teluk Belanga -->
+    <path d="M-64 255 L-52 80 Q-48 45 0 42 Q48 45 52 80 L64 255 Z" fill="url(#blackVelvet)" stroke="url(#goldGrad)" stroke-width="2"/>
+    <path d="M-52 80 L52 80 L45 140 L-45 140 Z" fill="url(#songketGrid)" opacity="0.65"/>
+    <!-- Golden Sash / Selempang & Keris Accent -->
+    <path d="M-38 50 L36 145 L18 158 L-48 64 Z" fill="url(#goldGrad)" opacity="0.9"/>
+    <rect x="-46" y="138" width="92" height="18" rx="4" fill="url(#goldGrad)"/>
+    <!-- Neck & Head Silhouette -->
+    <rect x="-12" y="14" width="24" height="32" rx="8" fill="#D9A784"/>
+    <ellipse cx="0" cy="-12" rx="28" ry="34" fill="#E3B593"/>
+    <!-- Gentle Facial Features -->
+    <path d="M-12 -14 Q-7 -18 -3 -14 M3 -14 Q7 -18 12 -14" stroke="#4D2D1F" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M-8 6 Q0 12 8 6" stroke="#8F4C3E" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Deta / Saluak (Traditional Minang Groom Headpiece) -->
+    <path d="M-34 -22 Q-38 -52 -6 -58 Q28 -62 35 -24 Q20 -36 0 -35 Q-20 -36 -34 -22 Z" fill="url(#goldGrad)" stroke="#755210" stroke-width="1.5"/>
+    <path d="M-30 -28 Q0 -48 32 -28" fill="none" stroke="#FFF2C2" stroke-width="1.5"/>
+    <path d="M-12 -55 L14 -68 L22 -44 Z" fill="url(#goldGrad)" stroke="#755210" stroke-width="1.2"/>
+  </g>
+
+  <!-- Anak Daro (Bride) Silhouette + Golden Suntiang -->
+  <g transform="translate(366, 512)">
+    <!-- Baju Kurung Basiba & Songket Skirt -->
+    <path d="M-66 238 L-48 74 Q-44 42 0 40 Q44 42 48 74 L68 238 Z" fill="url(#maroonSilk)" stroke="url(#goldGrad)" stroke-width="2"/>
+    <path d="M-54 100 L54 100 L64 238 L-64 238 Z" fill="url(#songketGrid)"/>
+    <!-- Golden Necklace / Kalung Dukuh -->
+    <path d="M-28 45 Q0 76 28 45" fill="none" stroke="url(#goldGrad)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-20 55 Q0 82 20 55" fill="none" stroke="#FFF0B8" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Neck & Head -->
+    <rect x="-10" y="14" width="20" height="28" rx="8" fill="#E5B999"/>
+    <ellipse cx="0" cy="-10" rx="25" ry="31" fill="#EFC6A8"/>
+    <!-- Facial Features -->
+    <path d="M-11 -12 Q-7 -16 -3 -12 M3 -12 Q7 -16 11 -12" stroke="#4D2D1F" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+    <path d="M-6 6 Q0 11 6 6" stroke="#A6444E" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Suntiang Gadang (Iconic Multi-Tiered Golden Fan Headdress) -->
+    <g stroke="#7A5611" stroke-width="1">
+      <path d="M-78 -20 Q-65 -98 0 -108 Q65 -98 78 -20 Q40 -42 0 -42 Q-40 -42 -78 -20 Z" fill="url(#goldGrad)"/>
+      <path d="M-62 -24 Q-50 -80 0 -88 Q50 -80 62 -24" fill="none" stroke="#FFF3C8" stroke-width="1.6"/>
+      <path d="M-46 -26 Q-36 -66 0 -72 Q36 -66 46 -26" fill="none" stroke="#FFF3C8" stroke-width="1.4"/>
+      <!-- Suntiang Spikes / Kembang Goyang -->
+      <g fill="#F8DC88">
+        <circle cx="-64" cy="-54" r="4"/><circle cx="-46" cy="-78" r="4.5"/>
+        <circle cx="-24" cy="-94" r="4.5"/><circle cx="0" cy="-100" r="5.5"/>
+        <circle cx="24" cy="-94" r="4.5"/><circle cx="46" cy="-78" r="4.5"/>
+        <circle cx="64" cy="-54" r="4"/>
+      </g>
+      <!-- Forehead Gold Band -->
+      <path d="M-26 -24 Q0 -36 26 -24 L22 -16 Q0 -26 -22 -16 Z" fill="url(#goldGrad)"/>
+    </g>
+  </g>
+
+  <!-- Foreground Golden Floral Arch & Songket Floor -->
+  <rect x="0" y="730" width="600" height="70" fill="#180508"/>
+  <path d="M0 730 L600 730" stroke="url(#goldGrad)" stroke-width="2.5"/>
+  <rect x="18" y="18" width="564" height="764" rx="280" fill="none" stroke="url(#goldGrad)" stroke-opacity="0.48" stroke-width="2"/>
+</svg>

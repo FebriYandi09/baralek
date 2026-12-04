@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="minang-marawa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3D0810" />
+  <title>Studio Isi Data Undangan — Adat Minang</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/themes/minang.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body>
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-pattern"></div>
+    <div class="ambient-glow ambient-glow--top"></div>
+    <div class="ambient-glow ambient-glow--bottom"></div>
+  </div>
+
+  <div class="admin-shell">
+    <header class="admin-header">
+      <div>
+        <span class="admin-header__kicker">Halaman Pengelola Terpisah</span>
+        <h1 class="admin-header__title">Studio Isi Data Undangan</h1>
+      </div>
+      <div class="admin-header__actions">
+        <a href="./index.html" target="_blank" rel="noopener noreferrer" id="preview-invitation-link" class="btn-outline btn-sm">
+          <span>Buka Halaman Undangan</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Category Tabs -->
+    <nav class="admin-tabs" role="tablist" aria-label="Kategori Pengaturan Undangan">
+      <button type="button" class="editor-tab is-active" data-editor-tab="theme" role="tab" aria-selected="true">Tema</button>
+      <button type="button" class="editor-tab" data-editor-tab="couple" role="tab" aria-selected="false">Mempelai</button>
+      <button type="button" class="editor-tab" data-editor-tab="events" role="tab" aria-selected="false">Acara</button>
+      <button type="button" class="editor-tab" data-editor-tab="story-gallery" role="tab" aria-selected="false">Cerita &amp; Galeri</button>
+      <button type="button" class="editor-tab" data-editor-tab="gift-music" role="tab" aria-selected="false">Kado &amp; Musik</button>
+      <button type="button" class="editor-tab" data-editor-tab="share" role="tab" aria-selected="false">Kirim WhatsApp</button>
+    </nav>
+
+    <main class="admin-main">
+      <form id="editor-form" class="editor-form">
+
+        <!-- TAB 0: TEMA -->
+        <section class="editor-pane is-active" data-editor-pane="theme">
+          <div class="admin-card">
+            <h3>Pilih Tema Undangan</h3>
+            <p class="admin-hint">Pilih varian warna Adat Minangkabau yang aktif. Tema adat nusantara &amp; modern lainnya berstatus menyusul.</p>
+            <div id="theme-cards-container" class="theme-cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 1: MEMPELAI & FOTO -->
+        <section class="editor-pane" data-editor-pane="couple">
+          <div class="admin-card">
+            <h3>Label &amp; Pepatah Adat</h3>
+            <div class="form-group">
+              <label for="ed-cultural-label">Judul Atas (Label Adat)</label>
+              <input type="text" id="ed-cultural-label" placeholder="Baralek Gadang • The Wedding of" />
+            </div>
+            <div class="form-group">
+              <label for="ed-pepatah-tag">Pepatah / Kutipan Pembuka</label>
+              <input type="text" id="ed-pepatah-tag" />
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Mempelai Pria (Marapulai)</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ed-groom-nick">Nama Panggilan</label>
+                <input type="text" id="ed-groom-nick" />
+              </div>
+              <div class="form-group">
+                <label for="ed-groom-handle">Instagram (@...)</label>
+                <input type="text" id="ed-groom-handle" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ed-groom-full">Nama Lengkap &amp; Gelar</label>
+              <input type="text" id="ed-groom-full" />
+            </div>
+            <div class="form-group">
+              <label for="ed-groom-parents">Nama Orang Tua</label>
+              <input type="text" id="ed-groom-parents" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ed-groom-origin">Asal Daerah</label>
+                <input type="text" id="ed-groom-origin" />
+              </div>
+              <div class="form-group">
+                <label for="ed-groom-ig">URL Instagram</label>
+                <input type="url" id="ed-groom-ig" placeholder="https://instagram.com/..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Mempelai Wanita (Anak Daro)</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ed-bride-nick">Nama Panggilan</label>
+                <input type="text" id="ed-bride-nick" />
+              </div>
+              <div class="form-group">
+                <label for="ed-bride-handle">Instagram (@...)</label>
+                <input type="text" id="ed-bride-handle" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ed-bride-full">Nama Lengkap &amp; Gelar</label>
+              <input type="text" id="ed-bride-full" />
+            </div>
+            <div class="form-group">
+              <label for="ed-bride-parents">Nama Orang Tua</label>
+              <input type="text" id="ed-bride-parents" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ed-bride-origin">Asal Daerah</label>
+                <input type="text" id="ed-bride-origin" />
+              </div>
+              <div class="form-group">
+                <label for="ed-bride-ig">URL Instagram</label>
+                <input type="url" id="ed-bride-ig" placeholder="https://instagram.com/..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Foto Sampul &amp; Mempelai (Opsional)</h3>
+            <div class="photo-upload-grid">
+              <label class="upload-tile">
+                <span>Foto Sampul / Hero</span>
+                <input type="file" accept="image/*" data-photo-field="heroImage" />
+              </label>
+              <label class="upload-tile">
+                <span>Foto Marapulai</span>
+                <input type="file" accept="image/*" data-photo-field="groomImage" />
+              </label>
+              <label class="upload-tile">
+                <span>Foto Anak Daro</span>
+                <input type="file" accept="image/*" data-photo-field="brideImage" />
+              </label>
+            </div>
+            <button type="button" id="reset-photos-btn" class="btn-outline btn-sm">Kembalikan Ilustrasi Bawaan</button>
+          </div>
+        </section>
+
+        <!-- TAB 2: ACARA & LOKASI -->
+        <section class="editor-pane" data-editor-pane="events">
+          <div class="admin-card">
+            <h3>Waktu Utama &amp; Kota</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ed-event-iso">Tanggal &amp; Jam Hitung Mundur</label>
+                <input type="datetime-local" id="ed-event-iso" />
+              </div>
+              <div class="form-group">
+                <label for="ed-city">Kota Acara</label>
+                <input type="text" id="ed-city" />
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Akad Nikah</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ed-akad-date">Teks Tanggal Akad</label>
+                <input type="text" id="ed-akad-date" />
+              </div>
+              <div class="form-group">
+                <label for="ed-akad-time">Jam Akad</label>
+                <input type="text" id="ed-akad-time" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ed-akad-venue">Nama Lokasi / Masjid</label>
+              <input type="text" id="ed-akad-venue" />
+            </div>
+            <div class="form-group">
+              <label for="ed-akad-address">Alamat Lengkap</label>
+              <input type="text" id="ed-akad-address" />
+            </div>
+            <div class="form-group">
+              <label for="ed-akad-map">Link Google Maps Akad</label>
+              <input type="url" id="ed-akad-map" />
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Baralek / Resepsi</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ed-resepsi-date">Teks Tanggal Resepsi</label>
+                <input type="text" id="ed-resepsi-date" />
+              </div>
+              <div class="form-group">
+                <label for="ed-resepsi-time">Jam Resepsi</label>
+                <input type="text" id="ed-resepsi-time" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ed-resepsi-venue">Nama Gedung / Hotel</label>
+              <input type="text" id="ed-resepsi-venue" />
+            </div>
+            <div class="form-group">
+              <label for="ed-resepsi-address">Alamat Lengkap</label>
+              <input type="text" id="ed-resepsi-address" />
+            </div>
+            <div class="form-group">
+              <label for="ed-resepsi-map">Link Google Maps Resepsi</label>
+              <input type="url" id="ed-resepsi-map" />
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Dress Code &amp; Keluarga Penutup</h3>
+            <div class="form-group">
+              <label for="ed-dresscode">Catatan Dress Code</label>
+              <input type="text" id="ed-dresscode" />
+            </div>
+            <div class="form-group">
+              <label for="ed-footer-family">Nama Keluarga Besar (Footer)</label>
+              <input type="text" id="ed-footer-family" />
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: KISAH CINTA & GALERI -->
+        <section class="editor-pane" data-editor-pane="story-gallery">
+          <div class="admin-card">
+            <div class="section-inline-head">
+              <h3>Kisah Cinta</h3>
+              <button type="button" id="add-story-btn" class="btn-outline btn-sm">+ Tambah Momen</button>
+            </div>
+            <div id="ed-story-list" class="dynamic-item-list"></div>
+          </div>
+
+          <div class="admin-card">
+            <div class="section-inline-head">
+              <h3>Galeri Foto</h3>
+              <label class="btn-outline btn-sm upload-inline-btn">
+                <span>+ Unggah Foto</span>
+                <input type="file" id="add-gallery-file" accept="image/*" multiple />
+              </label>
+            </div>
+            <div id="ed-gallery-list" class="dynamic-item-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: AMPLOP DIGITAL & BACKSOUND -->
+        <section class="editor-pane" data-editor-pane="gift-music">
+          <div class="admin-card">
+            <div class="section-inline-head">
+              <h3>Rekening Amplop Digital</h3>
+              <button type="button" id="add-bank-btn" class="btn-outline btn-sm">+ Tambah Rekening</button>
+            </div>
+            <div id="ed-bank-list" class="dynamic-item-list"></div>
+            <div class="form-group">
+              <label for="ed-gift-address">Alamat Pengiriman Kado Fisik</label>
+              <textarea id="ed-gift-address" rows="2"></textarea>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Pengaturan Backsound</h3>
+            <div class="audio-preview-bar">
+              <span class="admin-hint" id="admin-audio-now">Backsound: Alunan Minang • Talempong &amp; Saluang</span>
+              <button type="button" id="admin-audio-test-btn" class="btn-outline btn-sm">Putar Pratinjau</button>
+            </div>
+            <div class="audio-source-switch">
+              <label class="radio-card">
+                <input type="radio" name="audioSource" value="synth" checked />
+                <span>Instrumen Minang Bawaan (Talempong &amp; Saluang)</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="audioSource" value="custom" />
+                <span>Unggah Audio / MP3 Sendiri (Tersimpan Permanen)</span>
+              </label>
+            </div>
+            <div id="custom-audio-box" class="custom-audio-box" hidden>
+              <label for="custom-audio-file" class="upload-tile" style="width:100%;">
+                <span>Pilih File Audio / MP3 dari Perangkat</span>
+                <input type="file" id="custom-audio-file" accept="audio/*,.mp3,.wav,.ogg,.m4a" />
+              </label>
+              <small id="saved-audio-status">Pilih file MP3/WAV/OGG dari perangkat Anda untuk mengganti backsound.</small>
+              <button type="button" id="clear-custom-audio-btn" class="btn-outline btn-sm" hidden>Hapus Audio Tersimpan</button>
+            </div>
+            <div class="volume-row">
+              <label for="audio-volume">Volume Musik</label>
+              <input type="range" id="audio-volume" min="0" max="100" value="65" />
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: KIRIM LANGSUNG KE WHATSAPP & DATA -->
+        <section class="editor-pane" data-editor-pane="share">
+          <div class="admin-card">
+            <h3>Kirim Undangan Langsung ke Nomor WhatsApp</h3>
+            <p class="admin-hint">Isi nama tamu dan nomor WhatsApp tujuan agar langsung terbuka ke ruang obrolan nomor tersebut tanpa perlu memilih kontak lagi.</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ed-guest-name">Nama Tamu Undangan</label>
+                <input type="text" id="ed-guest-name" placeholder="Contoh: Kel. Bpk. Ahmad Fauzi" />
+              </div>
+              <div class="form-group">
+                <label for="ed-guest-wa">Nomor WhatsApp Tujuan</label>
+                <input type="tel" id="ed-guest-wa" placeholder="Contoh: 081234567890" />
+              </div>
+            </div>
+            <div id="wa-target-preview" class="wa-preview-pill is-empty">
+              Isi nomor WhatsApp tujuan (contoh: 081234567890)
+            </div>
+            <div class="form-group">
+              <label for="ed-share-url-output">Link Undangan Khusus Tamu Ini</label>
+              <div class="share-link-box">
+                <input type="text" id="share-url-output" readonly aria-label="Tautan Undangan" />
+                <button type="button" id="copy-share-url-btn" class="btn-outline btn-sm">Salin Link</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <button type="button" id="save-guest-list-btn" class="btn-outline">Simpan ke Daftar Tamu</button>
+              <button type="button" id="share-whatsapp-btn" class="btn-primary btn-wa">
+                <span>Kirim Langsung ke WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="section-inline-head">
+              <h3>Daftar Tamu Tersimpan</h3>
+              <span class="admin-hint" id="guest-count-label">0 tamu</span>
+            </div>
+            <div id="guest-directory-list" class="guest-directory-list"></div>
+          </div>
+
+          <div class="admin-card">
+            <h3>Cadangkan / Muat Data Undangan (JSON)</h3>
+            <p class="admin-hint">Simpan semua isian undangan Anda ke file JSON agar bisa dipindahkan atau dipakai ulang kapan saja.</p>
+            <div class="form-row">
+              <button type="button" id="export-json-btn" class="btn-outline btn-sm">Unduh Data (.json)</button>
+              <label class="btn-outline btn-sm upload-inline-btn" style="justify-content:center;">
+                <span>Impor Data (.json)</span>
+                <input type="file" id="import-json-file" accept=".json,application/json" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Save Bar -->
+        <div class="admin-save-dock">
+          <button type="button" id="reset-config-btn" class="btn-outline btn-sm">Reset Default</button>
+          <button type="submit" class="btn-primary">Simpan Data Undangan</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+/* ==========================================================================
+   MINANGKABAU CULTURAL THEME TOKENS & SONGKET PATTERNS
+   Supports extensible theme variants via [data-theme="..."]
+   ========================================================================== */
+
+:root,
+[data-theme="minang-marawa"] {
+  /* Primary Brand: Songket Maroon & Royal Gold */
+  --bg-page: #1b070a;
+  --bg-surface: #260b10;
+  --bg-surface-elevated: #331017;
+  --bg-card: rgba(45, 13, 19, 0.78);
+  --bg-ivory: #faf3e6;
+  --bg-ivory-soft: rgba(250, 243, 230, 0.08);
+
+  --text-primary: #fbf5ea;
+  --text-secondary: #e7d8c0;
+  --text-muted: #c2ab8c;
+  --text-on-gold: #260b10;
+
+  --accent-gold: #d4af37;
+  --accent-gold-bright: #f2d272;
+  --accent-gold-deep: #9c7a1f;
+  --accent-secondary: #0f4c3a; /* Emerald Songket thread */
+  --accent-crimson: #8f1d2c;
+
+  --border-gold: rgba(212, 175, 55, 0.34);
+  --border-gold-strong: rgba(242, 210, 114, 0.62);
+  --shadow-gold: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(212, 175, 55, 0.12);
+
+  /* Marawa Tri-color Accent (Hitam, Merah, Kuning) */
+  --marawa-1: #161314;
+  --marawa-2: #9b1b26;
+  --marawa-3: #e3b93c;
+
+  /* Songket SVG Background Pattern */
+  --songket-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 14 L50 32 L32 50 L14 32 Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3Cpath d='M0 0 L12 12 M64 0 L52 12 M0 64 L12 52 M64 64 L52 52'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Variant 2: Songket Pandai Sikek (Velvet Black & Antique Gold) */
+[data-theme="minang-pandai-sikek"] {
+  --bg-page: #0f0d0f;
+  --bg-surface: #181417;
+  --bg-surface-elevated: #231d21;
+  --bg-card: rgba(31, 25, 29, 0.84);
+  --bg-ivory: #fcf7ec;
+  --bg-ivory-soft: rgba(252, 247, 236, 0.07);
+
+  --text-primary: #fcf8ef;
+  --text-secondary: #e6dcc8;
+  --text-muted: #b5a790;
+  --text-on-gold: #181417;
+
+  --accent-gold: #e0b84c;
+  --accent-gold-bright: #f7dc84;
+  --accent-gold-deep: #9c7921;
+  --accent-secondary: #7a1c24;
+  --accent-crimson: #99242f;
+
+  --border-gold: rgba(224, 184, 76, 0.35);
+  --border-gold-strong: rgba(247, 220, 132, 0.64);
+  --shadow-gold: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(224, 184, 76, 0.14);
+
+  --songket-pattern: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e0b84c' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M28 2 L54 28 L28 54 L2 28 Z'/%3E%3Cpath d='M28 12 L44 28 L28 44 L12 28 Z'/%3E%3Cpath d='M28 2 L28 12 M28 44 L28 54 M2 28 L12 28 M44 28 L54 28'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Variant 3: Puti Bungsu (Royal Emerald & Champagne Gold) */
+[data-theme="minang-puti-bungsu"] {
+  --bg-page: #072019;
+  --bg-surface: #0b2d23;
+  --bg-surface-elevated: #113b2f;
+  --bg-card: rgba(14, 49, 39, 0.8);
+  --bg-ivory: #f7f8f2;
+  --bg-ivory-soft: rgba(247, 248, 242, 0.08);
+
+  --text-primary: #f7f8f0;
+  --text-secondary: #dce7de;
+  --text-muted: #a6beb1;
+  --text-on-gold: #072019;
+
+  --accent-gold: #d9b45b;
+  --accent-gold-bright: #f2d88f;
+  --accent-gold-deep: #9e7f30;
+  --accent-secondary: #7a1c24;
+  --accent-crimson: #962834;
+
+  --border-gold: rgba(217, 180, 91, 0.34);
+  --border-gold-strong: rgba(242, 216, 143, 0.62);
+  --shadow-gold: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(217, 180, 91, 0.14);
+
+  --songket-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d9b45b' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M30 4 L56 30 L30 56 L4 30 Z'/%3E%3Ccircle cx='30' cy='30' r='9'/%3E%3Ccircle cx='30' cy='30' r='2' fill='%23d9b45b' fill-opacity='0.2'/%3E%3C/g%3E%3C/svg%3E");
+}

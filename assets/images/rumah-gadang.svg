@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Rumah Gadang Adat Minangkabau">
+  <defs>
+    <linearGradient id="rgSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E070C"/>
+      <stop offset="55%" stop-color="#58121E"/>
+      <stop offset="100%" stop-color="#C98A2E"/>
+    </linearGradient>
+    <linearGradient id="rgGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF0B8"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8C6516"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#rgSky)"/>
+  <circle cx="400" cy="240" r="145" fill="#FFE294" opacity="0.22"/>
+  <path d="M0 370 Q180 270 380 340 Q600 245 800 355 L800 520 L0 520 Z" fill="#23070D"/>
+  <!-- Rumah Gadang -->
+  <g transform="translate(400, 300)">
+    <path d="M-290 -35 Q-220 -55 -205 -170 Q-175 -70 -105 -58 Q-30 -80 0 -205 Q30 -80 105 -58 Q175 -70 205 -170 Q220 -55 290 -35 L255 28 L-255 28 Z" fill="#170509" stroke="url(#rgGold)" stroke-width="2.5"/>
+    <rect x="-220" y="28" width="440" height="145" fill="#2A0911" stroke="url(#rgGold)" stroke-width="2"/>
+    <g fill="#E5BE5B" opacity="0.72">
+      <rect x="-180" y="55" width="38" height="52" rx="4"/><rect x="-110" y="55" width="38" height="52" rx="4"/>
+      <rect x="-19" y="55" width="38" height="80" rx="4"/>
+      <rect x="72" y="55" width="38" height="52" rx="4"/><rect x="142" y="55" width="38" height="52" rx="4"/>
+    </g>
+  </g>
+</svg>

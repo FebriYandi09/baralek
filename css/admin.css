@@ -1,0 +1,190 @@
+/* ==========================================================================
+   ADMIN STUDIO PAGE STYLES (admin.html)
+   Responsive mobile-first layout for invitation data management
+   ========================================================================== */
+
+.admin-shell {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 820px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-bottom: max(5.5rem, env(safe-area-inset-bottom));
+  background: var(--bg-surface);
+  background-image: var(--songket-pattern);
+  border-left: 1px solid var(--border-gold);
+  border-right: 1px solid var(--border-gold);
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.72);
+}
+
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
+  background: rgba(18, 5, 8, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.admin-header__kicker {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold-bright);
+  font-weight: 600;
+}
+
+.admin-header__title {
+  font-size: clamp(1.25rem, 4.5vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.admin-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-tabs {
+  position: sticky;
+  top: 66px;
+  z-index: 20;
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.75rem 1.15rem;
+  background: rgba(16, 5, 7, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-gold);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.admin-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-main {
+  padding: 1.25rem 1.15rem 2rem;
+}
+
+.admin-card {
+  padding: 1.2rem;
+  border-radius: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.admin-card h3 {
+  font-size: 1.32rem;
+  color: var(--accent-gold-bright);
+}
+
+.admin-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.wa-preview-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(110, 231, 183, 0.3);
+  color: #6ee7b7;
+  word-break: break-all;
+}
+
+.wa-preview-pill.is-empty {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(252, 211, 77, 0.3);
+  color: #fcd34d;
+}
+
+.guest-directory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.guest-row-card {
+  padding: 0.85rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-gold);
+  background: rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.guest-row-card__info strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.guest-row-card__info span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.guest-row-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.audio-preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-gold);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.admin-save-dock {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 820px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1.15rem max(0.8rem, env(safe-area-inset-bottom));
+  background: rgba(16, 5, 7, 0.94);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border-gold-strong);
+}
+
+.btn-wa {
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+}
+
+.btn-wa:hover {
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+}

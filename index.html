@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="minang-marawa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3D0810" />
+  <title>Undangan Pernikahan Adat Minang — Rizky &amp; Aulia</title>
+  <meta name="description" content="Undangan pernikahan digital adat Minangkabau yang elegan, responsif, dan dilengkapi alunan musik tradisional." />
+
+  <!-- Google Fonts: Cormorant Garamond (Display/Serif), Plus Jakarta Sans (Body), Amiri (Arabic Verse) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/themes/minang.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body class="cover-locked">
+  <!-- Ambient Desktop Stage Backdrop -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-pattern"></div>
+    <div class="ambient-glow ambient-glow--top"></div>
+    <div class="ambient-glow ambient-glow--bottom"></div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scroll-progress-bar"></div></div>
+
+  <!-- Particle Canvas for Subtle Golden Shimmer / Petals -->
+  <canvas id="petal-canvas" class="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Responsive App Shell (Mobile-First 100% fluid; Centered Showcase on Desktop) -->
+  <div id="app-shell" class="app-shell">
+
+    <!-- =========================================================
+         COVER / SAMPUL UNDANGAN (Full-Screen Lock Gate)
+    ========================================================== -->
+    <section id="cover-gate" class="cover-gate" aria-label="Sampul Undangan">
+      <!-- Songket Curtain Split Doors -->
+      <div class="cover-curtain cover-curtain--left" aria-hidden="true"></div>
+      <div class="cover-curtain cover-curtain--right" aria-hidden="true"></div>
+
+      <div class="cover-gate__bg">
+        <img id="cover-bg-img" src="./assets/images/hero-minang.svg" data-field-src="heroImage" alt="Mempelai Adat Minangkabau" class="cover-gate__img" />
+        <div class="cover-gate__scrim"></div>
+      </div>
+
+      <!-- Ornate Minang Corner Motifs -->
+      <div class="ornament-corner ornament-corner--tl" data-ornament="corner"></div>
+      <div class="ornament-corner ornament-corner--tr" data-ornament="corner"></div>
+      <div class="ornament-corner ornament-corner--bl" data-ornament="corner"></div>
+      <div class="ornament-corner ornament-corner--br" data-ornament="corner"></div>
+
+      <div class="cover-gate__content">
+        <!-- Bagonjong Roof Crest -->
+        <div class="cover-crest" data-ornament="bagonjong"></div>
+
+        <p class="cover-subtitle" data-field="culturalLabel">Baralek Gadang • The Wedding of</p>
+        <h1 class="cover-names">
+          <span data-field="groomNick">Rizky</span>
+          <span class="cover-amp">&amp;</span>
+          <span data-field="brideNick">Aulia</span>
+        </h1>
+        <p class="cover-date" data-field="dateDisplay">Sabtu, 20 Desember 2026</p>
+
+        <!-- Personalized Guest Box -->
+        <div class="guest-card">
+          <span class="guest-card__label">Kepada Yth. Bapak/Ibu/Saudara/i:</span>
+          <strong class="guest-card__name" id="guest-name-display">Tamu Undangan Terhormat</strong>
+          <span class="guest-card__note">Tanpa mengurangi rasa hormat, kami mengundang Anda untuk menghadiri acara pernikahan kami.</span>
+        </div>
+
+        <button type="button" id="open-invitation-btn" class="btn-primary btn-shimmer cover-cta">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>
+          </svg>
+          <span>Buka Undangan</span>
+        </button>
+        <p class="cover-audio-hint">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>Disertai alunan musik tradisional Minang</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MAIN INVITATION CONTENT (Unveiled after clicking Buka Undangan)
+    ========================================================== -->
+    <main id="invitation-main" class="invitation-main" hidden>
+
+      <!-- Top Sticky Utility Bar -->
+      <header class="sticky-topbar">
+        <div class="sticky-topbar__brand">
+          <span class="brand-monogram" data-field="monogram">R&amp;A</span>
+          <!-- <span class="brand-theme-tag" id="active-theme-badge">Adat Minang</span> -->
+        </div>
+        <div class="sticky-topbar__actions">
+          <span class="eyebrow" data-field="dateDisplay" style="font-size:0.66rem; letter-spacing:0.1em;">20 Desember 2026</span>
+        </div>
+      </header>
+
+      <!-- 1. HERO SECTION + COUNTDOWN -->
+      <section id="sec-hero" class="section hero-section">
+        <div class="hero-arch-frame reveal reveal--scale">
+          <div class="hero-arch-frame__crest" data-ornament="bagonjong"></div>
+          <div class="hero-arch-frame__image-wrap">
+            <img id="hero-portrait-img" src="./assets/images/hero-minang.svg" data-field-src="heroImage" alt="Potret Pernikahan Adat Minang" class="hero-arch-frame__img" />
+            <div class="hero-arch-frame__overlay"></div>
+          </div>
+          <div class="hero-arch-frame__caption">
+            <span class="marawa-ribbon" aria-hidden="true"><span></span><span></span><span></span></span>
+            <p class="eyebrow" data-field="culturalLabel">Baralek Gadang • The Wedding of</p>
+            <h2 class="hero-names">
+              <span data-field="groomNick">Rizky</span>
+              <em>&amp;</em>
+              <span data-field="brideNick">Aulia</span>
+            </h2>
+            <p class="hero-location" data-field="cityLabel">Padang, Sumatera Barat</p>
+          </div>
+        </div>
+
+        <!-- Live Countdown -->
+        <div class="countdown-box reveal" aria-label="Hitung Mundur Acara">
+          <p class="countdown-box__title">Menuju Hari Bahagia</p>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="countdown-item stagger-item"><strong id="cd-days">00</strong><span>Hari</span></div>
+            <div class="countdown-item stagger-item"><strong id="cd-hours">00</strong><span>Jam</span></div>
+            <div class="countdown-item stagger-item"><strong id="cd-mins">00</strong><span>Menit</span></div>
+            <div class="countdown-item stagger-item"><strong id="cd-secs">00</strong><span>Detik</span></div>
+          </div>
+          <div class="countdown-actions">
+            <button type="button" id="save-calendar-btn" class="btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Simpan ke Kalender</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Songket Divider -->
+      <div class="section-divider" data-ornament="divider"></div>
+
+      <!-- 2. AYAT SUCI & PEPATAH MINANG -->
+      <section id="sec-verse" class="section verse-section reveal">
+        <div class="glass-card verse-card">
+          <p class="pepatah-tag" data-field="pepatahTag">“Adat Basandi Syarak, Syarak Basandi Kitabullah”</p>
+          <p class="arabic-verse" dir="rtl" lang="ar">
+            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+          </p>
+          <blockquote class="verse-translation">
+            “Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”
+          </blockquote>
+          <cite class="verse-cite">— QS. Ar-Rum: 21 —</cite>
+        </div>
+      </section>
+
+      <!-- 3. PROFIL MEMPELAI -->
+      <section id="sec-couple" class="section couple-section">
+        <div class="section-head reveal">
+          <span class="section-head__kicker">Assalamu’alaikum Warahmatullahi Wabarakatuh</span>
+          <h2 class="section-head__title">Mempelai Berbahagia</h2>
+          <p class="section-head__desc">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+        </div>
+
+        <div class="couple-grid">
+          <!-- Marapulai (Groom) -->
+          <article class="couple-card reveal reveal--left">
+            <div class="couple-card__frame">
+              <img src="./assets/images/groom-minang.svg" data-field-src="groomImage" alt="Mempelai Pria" class="couple-card__img" />
+              <span class="couple-role-badge">Marapulai</span>
+            </div>
+            <h3 class="couple-card__name" data-field="groomFullName">Rizky Pratama, S.T.</h3>
+            <p class="couple-card__lineage" data-field="groomParents">Putra kedua dari Bapak H. Darwis Malin Mudo &amp; Ibu Hj. Ratna Sari</p>
+            <p class="couple-card__origin" data-field="groomOrigin">Asal: Bukittinggi, Sumatera Barat</p>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-pill" data-field-href="groomIg">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              <span data-field="groomHandle">@rizky.pratama</span>
+            </a>
+          </article>
+
+          <div class="couple-connector reveal" aria-hidden="true">
+            <div class="couple-connector__line"></div>
+            <span class="couple-connector__mark">&amp;</span>
+            <div class="couple-connector__line"></div>
+          </div>
+
+          <!-- Anak Daro (Bride) -->
+          <article class="couple-card reveal reveal--right">
+            <div class="couple-card__frame">
+              <img src="./assets/images/bride-minang.svg" data-field-src="brideImage" alt="Mempelai Wanita" class="couple-card__img" />
+              <span class="couple-role-badge">Anak Daro</span>
+            </div>
+            <h3 class="couple-card__name" data-field="brideFullName">Aulia Rahmi, S.Kom.</h3>
+            <p class="couple-card__lineage" data-field="brideParents">Putri sulung dari Bapak Ir. Syahrul Sutan Palembang &amp; Ibu Dra. Melati Putri</p>
+            <p class="couple-card__origin" data-field="brideOrigin">Asal: Padang, Sumatera Barat</p>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-pill" data-field-href="brideIg">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              <span data-field="brideHandle">@aulia.rahmi</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <div class="section-divider" data-ornament="divider"></div>
+
+      <!-- 4. KISAH CINTA (LOVE STORY) -->
+      <section id="sec-story" class="section story-section">
+        <div class="section-head reveal">
+          <span class="section-head__kicker">Jejak Langkah</span>
+          <h2 class="section-head__title">Kisah Cinta Kami</h2>
+        </div>
+
+        <div class="timeline" id="story-timeline">
+          <!-- Populated dynamically from config -->
+        </div>
+      </section>
+
+      <div class="section-divider" data-ornament="divider"></div>
+
+      <!-- 5. DETAIL ACARA (AKAD & BARALEK / RESEPSI) -->
+      <section id="sec-events" class="section events-section">
+        <div class="section-head reveal">
+          <span class="section-head__kicker">Rangkaian Acara</span>
+          <h2 class="section-head__title">Waktu &amp; Tempat</h2>
+          <p class="section-head__desc">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        </div>
+
+        <div class="events-grid">
+          <!-- Akad Nikah -->
+          <article class="event-card reveal reveal--scale">
+            <div class="event-card__crest" data-ornament="bagonjong-sm"></div>
+            <span class="event-card__badge">Prosesi Sakral</span>
+            <h3 class="event-card__title">Akad Nikah</h3>
+            <div class="event-card__meta">
+              <div class="meta-row">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span data-field="akadDate">Sabtu, 20 Desember 2026</span>
+              </div>
+              <div class="meta-row">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span data-field="akadTime">08.30 – 10.00 WIB</span>
+              </div>
+              <div class="meta-row">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div>
+                  <strong data-field="akadVenue">Masjid Raya Sumatera Barat</strong>
+                  <p data-field="akadAddress">Jl. Khatib Sulaiman, Alai Parak Kopi, Padang</p>
+                </div>
+              </div>
+            </div>
+            <a href="https://maps.google.com/?q=Masjid+Raya+Sumatera+Barat+Padang" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm" data-field-href="akadMapUrl">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21 10-9-7-9 7v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1Z"/></svg>
+              <span>Petunjuk Arah</span>
+            </a>
+          </article>
+
+          <!-- Resepsi / Baralek Gadang -->
+          <article class="event-card reveal reveal--scale">
+            <div class="event-card__crest" data-ornament="bagonjong-sm"></div>
+            <span class="event-card__badge">Walimatul ‘Ursy</span>
+            <h3 class="event-card__title">Baralek / Resepsi</h3>
+            <div class="event-card__meta">
+              <div class="meta-row">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <span data-field="resepsiDate">Sabtu, 20 Desember 2026</span>
+              </div>
+              <div class="meta-row">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span data-field="resepsiTime">11.00 – 16.00 WIB</span>
+              </div>
+              <div class="meta-row">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div>
+                  <strong data-field="resepsiVenue">Ballroom Pangeran Beach Hotel</strong>
+                  <p data-field="resepsiAddress">Jl. Ir. H. Juanda No. 79, Padang Barat, Kota Padang</p>
+                </div>
+              </div>
+            </div>
+            <a href="https://maps.google.com/?q=Pangeran+Beach+Hotel+Padang" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm" data-field-href="resepsiMapUrl">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Buka Google Maps</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Dress Code / Adat Note -->
+        <div class="dresscode-banner glass-card reveal">
+          <div class="dresscode-banner__icon" aria-hidden="true">✦</div>
+          <div>
+            <strong>Nuansa Busana (Dress Code)</strong>
+            <p data-field="dressCodeText">Sentuhan Marun, Emas, atau Busana Tradisional / Batik Rapi</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" data-ornament="divider"></div>
+
+      <!-- 6. GALERI MOMEN -->
+      <section id="sec-gallery" class="section gallery-section">
+        <div class="section-head reveal">
+          <span class="section-head__kicker">Abadikan Momen</span>
+          <h2 class="section-head__title">Galeri Pra-Nikah</h2>
+        </div>
+
+        <div class="gallery-grid reveal" id="gallery-grid">
+          <!-- Populated dynamically with tap-to-lightbox -->
+        </div>
+      </section>
+
+      <div class="section-divider" data-ornament="divider"></div>
+
+      <!-- 7. AMPLOP DIGITAL / TANDA KASIH -->
+      <section id="sec-gift" class="section gift-section">
+        <div class="section-head reveal">
+          <span class="section-head__kicker">Tanda Kasih</span>
+          <h2 class="section-head__title">Amplop Digital</h2>
+          <p class="section-head__desc">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui tautan berikut:</p>
+        </div>
+
+        <div class="gift-toggle-wrap reveal">
+          <button type="button" id="toggle-gift-btn" class="btn-primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+            <span>Tampilkan Rekening &amp; Alamat Kado</span>
+          </button>
+        </div>
+
+        <div id="gift-panel" class="gift-panel" hidden>
+          <div class="gift-cards" id="gift-cards">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="gift-address glass-card">
+            <h4>Kirim Kado Fisik</h4>
+            <p data-field="giftAddress">Rumah Gadang Keluarga Aulia — Jl. Sudirman No. 45, Padang, Sumatera Barat 25113</p>
+            <button type="button" class="btn-outline btn-sm copy-btn" data-copy-target="giftAddress">
+              <span>Salin Alamat</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" data-ornament="divider"></div>
+
+      <!-- 8. RSVP & BUKU TAMU (UCAPAN DOA) -->
+      <section id="sec-rsvp" class="section rsvp-section">
+        <div class="section-head reveal">
+          <span class="section-head__kicker">Konfirmasi &amp; Doa</span>
+          <h2 class="section-head__title">RSVP &amp; Ucapan</h2>
+          <p class="section-head__desc">Mohon konfirmasi kehadiran Anda serta tinggalkan ucapan dan doa restu untuk kedua mempelai.</p>
+        </div>
+
+        <!-- Attendance Summary Stats -->
+        <div class="rsvp-stats reveal" aria-label="Statistik Kehadiran">
+          <div class="stat-pill"><strong id="stat-hadir">0</strong><span>Hadir</span></div>
+          <div class="stat-pill"><strong id="stat-ragu">0</strong><span>Masih Ragu</span></div>
+          <div class="stat-pill"><strong id="stat-tidak">0</strong><span>Berhalangan</span></div>
+        </div>
+
+        <form id="rsvp-form" class="glass-card rsvp-form reveal">
+          <div class="form-group">
+            <label for="rsvp-name">Nama Lengkap</label>
+            <input type="text" id="rsvp-name" name="name" required placeholder="Contoh: Budi Santoso" maxlength="60" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rsvp-status">Kehadiran</label>
+              <select id="rsvp-status" name="status" required>
+                <option value="hadir">InsyaAllah Hadir</option>
+                <option value="ragu">Masih Ragu</option>
+                <option value="tidak">Berhalangan Hadir</option>
+              </select>
+            </div>
+            <div class="form-group" id="rsvp-pax-group">
+              <label for="rsvp-pax">Jumlah Tamu</label>
+              <select id="rsvp-pax" name="pax">
+                <option value="1">1 Orang</option>
+                <option value="2" selected>2 Orang</option>
+                <option value="3">3 Orang</option>
+                <option value="4">4 Orang</option>
+                <option value="5">5 Orang</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvp-message">Ucapan &amp; Doa Restu</label>
+            <textarea id="rsvp-message" name="message" rows="3" required placeholder="Tuliskan doa terbaik untuk Rizky &amp; Aulia..." maxlength="300"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            <span>Kirim Ucapan &amp; Konfirmasi</span>
+          </button>
+        </form>
+
+        <!-- Wishes Feed -->
+        <div class="wishes-controls reveal">
+          <div class="filter-chips" role="tablist" aria-label="Filter ucapan">
+            <button type="button" class="chip is-active" data-wish-filter="all">Semua</button>
+            <button type="button" class="chip" data-wish-filter="hadir">Hadir</button>
+            <button type="button" class="chip" data-wish-filter="ragu">Ragu</button>
+            <button type="button" class="chip" data-wish-filter="tidak">Berhalangan</button>
+          </div>
+        </div>
+
+        <div id="wishes-list" class="wishes-list reveal" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 9. PENUTUP / FOOTER -->
+      <footer class="invitation-footer reveal">
+        <div class="footer-crest" data-ornament="bagonjong"></div>
+        <p class="footer-thanks">Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.</p>
+        <p class="footer-salam">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+        <h3 class="footer-couple">
+          <span data-field="groomNick">Rizky</span> &amp; <span data-field="brideNick">Aulia</span>
+        </h3>
+        <p class="footer-family" data-field="footerFamily">Keluarga Besar Bapak H. Darwis &amp; Bapak Ir. Syahrul</p>
+        <div class="footer-spacer" aria-hidden="true"></div>
+      </footer>
+    </main>
+
+    <!-- =========================================================
+         FLOATING BOTTOM NAV & BACKSOUND PLAYER (Visible after open)
+    ========================================================== -->
+    <div id="floating-dock" class="floating-dock" hidden>
+      <!-- Music Pill -->
+      <div class="music-widget" id="music-widget">
+        <button type="button" id="music-toggle-btn" class="music-disc" aria-label="Putar atau Jeda Musik Latar" title="Musik Latar">
+          <svg class="music-disc__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+        </button>
+        <div class="music-meta" id="music-meta-btn" role="button" tabindex="0" aria-label="Pengaturan Backsound">
+          <span class="music-meta__status" id="music-status-text">Musik Aktif</span>
+          <span class="music-meta__title" id="music-track-title">Alunan Minang • Talempong</span>
+        </div>
+        <div class="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Compact Section Nav -->
+      <nav class="quick-nav" aria-label="Navigasi Cepat">
+        <a href="#sec-hero" class="quick-nav__item" title="Beranda" aria-label="Beranda">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>
+        </a>
+        <a href="#sec-couple" class="quick-nav__item" title="Mempelai" aria-label="Mempelai">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </a>
+        <a href="#sec-events" class="quick-nav__item" title="Acara" aria-label="Acara">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </a>
+        <a href="#sec-gallery" class="quick-nav__item" title="Galeri" aria-label="Galeri">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        </a>
+        <a href="#sec-rsvp" class="quick-nav__item" title="RSVP" aria-label="RSVP">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+        </a>
+      </nav>
+    </div>
+
+  </div><!-- /#app-shell -->
+
+  <!-- =========================================================
+       MODAL: LIGHTBOX GALERI
+  ========================================================== -->
+  <div id="lightbox-modal" class="lightbox-backdrop" hidden role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup Galeri">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Foto Sebelumnya">&#10094;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Foto Berikutnya">&#10095;</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
